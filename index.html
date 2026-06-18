@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="ទំព័រស្រលាញ់ - 17.06.2026 ជាថ្ងៃដែលបេះដូងយើងចាប់ផ្ដើមលោតជាមួយគ្នា" />
+  <meta name="theme-color" content="#fbf3ee" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  
+  <title>១៧.០៦.២០២៦ — ស្រលាញ់គ្នា</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link 
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Battambang:wght@400;700&family=Dancing+Script:wght@600;700&display=swap" 
+    rel="stylesheet"
+  />
+  
+  <!-- External CSS -->
+  <link rel="stylesheet" href="style.css" />
+  
+  <!-- Inline Critical CSS for faster initial render -->
+  <style>
+    /* Critical CSS - loaded immediately */
+    body {
+      min-height: 100vh;
+      background: linear-gradient(170deg, #fbf3ee 0%, #f3e3da 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Battambang', 'Cormorant Garamond', serif;
+      margin: 0;
+      padding: 32px 20px;
+      color: #3a2230;
+    }
+    
+    .card {
+      max-width: 600px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.62);
+      border-radius: 28px;
+      box-shadow: 0 24px 60px -20px rgba(122, 40, 68, 0.25);
+      padding: 56px 44px 48px;
+      text-align: center;
+    }
+    
+    @media (max-width: 480px) {
+      .card {
+        padding: 40px 24px 36px;
+        border-radius: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient Thread Animation -->
+  <div class="thread" aria-hidden="true">
+    <svg viewBox="0 0 400 800" preserveAspectRatio="none">
+      <path d="M -50 100 C 100 50, 150 200, 350 150 S 250 400, 450 380 S 100 600, 350 650 S 150 850, 400 800"/>
+    </svg>
+  </div>
+
+  <!-- Floating Hearts Background -->
+  <div class="floating-hearts" aria-hidden="true">
+    <span class="heart-float">💕</span>
+    <span class="heart-float">💗</span>
+    <span class="heart-float">💖</span>
+    <span class="heart-float">💝</span>
+    <span class="heart-float">💓</span>
+    <span class="heart-float">💗</span>
+    <span class="heart-float">💕</span>
+    <span class="heart-float">💖</span>
+  </div>
+
+  <!-- Particle Effects -->
+  <div class="particles" id="particles" aria-hidden="true"></div>
+
+  <!-- Background Music -->
+  <!-- ដាក់តំណ MP3 របស់អ្នកនៅក្នុង src attribute -->
+  <audio id="bgMusic" loop preload="none">
+    <source src="https://example.com/your-song.mp3" type="audio/mpeg" />
+    <source src="https://example.com/your-song.ogg" type="audio/ogg" />
+  </audio>
+
+  <!-- Exit Overlay -->
+  <div class="exit-overlay" id="exitOverlay" role="dialog" aria-modal="true" aria-labelledby="exitTitle">
+    <div class="exit-message">
+      <span class="big-icon" aria-hidden="true">🤍</span>
+      <h2 id="exitTitle">ចាកចេញពីក្ដីស្រលាញ់?</h2>
+      <p>
+        បេះដូងយើងនឹងនៅតែលោតជាមួយគ្នា ទោះអ្នកចាកចេញក៏ដោយ
+        <span class="date-mark">17.06.26 — ជារៀងរហូត</span>
+      </p>
+      <button class="btn-back" id="btnBack" autofocus>ត្រឡប់មកវិញ</button>
+    </div>
+  </div>
+
+  <!-- Love Letter Overlay -->
+  <div class="letter-overlay" id="letterOverlay" role="dialog" aria-modal="true" aria-labelledby="letterTitle">
+    <div class="letter-paper" role="document">
+      <button class="letter-close" id="letterClose" aria-label="បិទសំបុត្រ">✕</button>
+
+      <div class="letter-heading">
+        <span class="mark" aria-hidden="true">✦</span>
+        <h2 id="letterTitle">សំបុត្រស្រលាញ់</h2>
+        <div class="letter-date">17 មិថុនា 2026</div>
+      </div>
+
+      <div class="letter-body">
+        <p>
+          ជូនអ្នកដែលខ្ញុំស្រលាញ់ខ្លាំងជាងពាក្យសម្ដីអាចបង្ហាញបាន។
+          ថ្ងៃនេះមិនមែនគ្រាន់តែជាលេខកាលបរិច្ឆេទមួយនៅលើប្រតិទិនទេ
+          វាជាថ្ងៃដែលជីវិតខ្ញុំចាប់ផ្ដើមមានន័យពិតប្រាកដ។
+        </p>
+        <p>
+          ខ្ញុំនៅតែចាំបានយ៉ាងច្បាស់ អារម្មណ៍ដែលខ្ញុំមានពេលអ្នកនៅជិត —
+          ស្ងប់ស្ងាត់ ប៉ុន្ដែពោរពេញដោយក្ដីសុខ។ មិនថាថ្ងៃនោះ ឬថ្ងៃនេះ
+          ឬថ្ងៃណាមួយនាពេលអនាគត អារម្មណ៍នោះមិនដែលប្ដូរឡើយ។
+        </p>
+        <p>
+          សូមអរគុណដែលអ្នកជ្រើសរើសខ្ញុំ ហើយនៅតែជ្រើសរើសខ្ញុំជារៀងរាល់ថ្ងៃ។
+          ខ្ញុំសន្យានឹងថែរក្សាបេះដូងនេះ ដូចគ្នានឹងអ្នកថែរក្សាបេះដូងខ្ញុំដែរ —
+          ដោយក្ដីស្រលាញ់ ដោយការអត់ធ្មត់ និងដោយការដឹងគុណជារៀងរហូត។
+        </p>
+      </div>
+
+      <div class="letter-sign">ជារៀងរហូត របស់អ្នក 🤍</div>
+    </div>
+  </div>
+
+  <!-- Main Card -->
+  <main class="card" id="mainCard" role="main" aria-label="ទំព័រស្រលាញ់">
+
+    <div class="eyebrow">
+      <span class="rule" aria-hidden="true"></span>
+      <span class="date">17.06.2026</span>
+      <span class="rule" aria-hidden="true"></span>
+    </div>
+
+    <div class="title-row">
+      <h1 class="title">ស្រលាញ់គ្នា</h1>
+      <button class="whisper-trigger" id="whisperTrigger" aria-label="ចុចដើម្បីអានសារសម្ងាត់" title="សារសម្ងាត់">✦</button>
+    </div>
+    <div class="sub-title">— ជារៀងរហូត —</div>
+
+    <div class="whisper-note" id="whisperNote" aria-live="polite">
+      <p id="whisperText"></p>
+    </div>
+
+    <p class="love-message">
+      <strong>ថ្ងៃនេះ ១៧ មិថុនា ២០២៦</strong> ជាថ្ងៃដែលបេះដូងយើងចាប់ផ្ដើមលោតជាមួយគ្នា។
+      រាល់វិនាទីជាមួយអ្នកគឺជាអព្ភូតហេតុ។
+    </p>
+
+    <button class="btn-letter" id="letterTrigger" aria-label="បើកអានសំបុត្រស្រលាញ់">
+      <span class="seal" aria-hidden="true">✉</span>
+      <span>បើកអានសំបុត្រ</span>
+    </button>
+
+    <div class="timer-section" aria-label="កម្មវិធីរាប់ពេលវេលា">
+      <div class="timer-label">ពេលវេលាដែលយើងស្រលាញ់គ្នា</div>
+      <div class="timer-grid" id="timerGrid" role="timer" aria-live="off">
+        <div class="timer-item">
+          <span class="number" id="timerYears" aria-label="ឆ្នាំ">00</span>
+          <span class="label">ឆ្នាំ</span>
+        </div>
+        <div class="timer-item">
+          <span class="number" id="timerMonths" aria-label="ខែ">00</span>
+          <span class="label">ខែ</span>
+        </div>
+        <div class="timer-item">
+          <span class="number" id="timerDays" aria-label="ថ្ងៃ">00</span>
+          <span class="label">ថ្ងៃ</span>
+        </div>
+        <div class="timer-item">
+          <span class="number" id="timerHours" aria-label="ម៉ោង">00</span>
+          <span class="label">ម៉ោង</span>
+        </div>
+        <div class="timer-item">
+          <span class="number" id="timerMinutes" aria-label="នាទី">00</span>
+          <span class="label">នាទី</span>
+        </div>
+      </div>
+      <div class="timer-seconds">
+        <span id="timerSeconds" aria-label="វិនាទី">00</span> វិនាទី
+      </div>
+    </div>
+
+    <div class="timeline" aria-label="ដំណើររឿងរបស់យើង">
+      <div class="timeline-item">
+        <span class="icon" aria-hidden="true">✦</span>
+        <div class="text">
+          បានស្គាល់គ្នា
+          <small>17.06.26 — ថ្ងៃដំបូងនៃរឿងរ៉ាវយើង</small>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <span class="icon" aria-hidden="true">✦</span>
+        <div class="text">
+          ពេលវេលាដ៏ស្រស់ស្អាត
+          <small>រាល់ថ្ងៃគឺជាអំណោយ</small>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <span class="icon" aria-hidden="true">✦</span>
+        <div class="text">
+          ស្រលាញ់គ្នាអស់ពីដួងចិត្ត
+          <small>ជារៀងរហូត និងអស់កល្ប</small>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn-exit" id="exitBtn" aria-label="ចាកចេញពីទំព័រ">ចាកចេញ</button>
+
+    <div style="margin-top: 18px;">
+      <button 
+        class="music-toggle" 
+        id="musicToggle" 
+        aria-label="បើកសម្លេងតន្ត្រី" 
+        aria-pressed="false"
+        title="បើក/បិទតន្ត្រី"
+      >
+        <span class="note" aria-hidden="true">♪</span>
+        <span class="bars" aria-hidden="true">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </span>
+        <span class="music-label">តន្ត្រី</span>
+      </button>
+    </div>
+
+    <div class="footer-mark">17 . 06 . 2026</div>
+  </main>
+
+  <!-- JavaScript -->
+  <script>
+    /**
+     * MY CRISIS - Love Page JavaScript
+     * Version: 2.0.0
+     * Description: Advanced timer, animations, and interactive features
+     */
+
+    'use strict';
+
+    // ===== Configuration =====
+    const CONFIG = {
+      startDate: new Date(2026, 5, 17, 0, 0, 0), // June 17, 2026
+      particleCount: 25,
+      whisperMessages: [
+        'រាល់ព្រឹក ខ្ញុំនឹកអ្នកមុនព្រះអាទិត្យរះទៅទៀត។',
+        'ប្រសិនបើពេលវេលាគឺជាសមុទ្រ ខ្ញុំចង់ហែលជាមួយអ្នករហូតដល់ចុងបំផុត។',
+        'អ្នកជាហេតុផលដែលធ្វើឱ្យថ្ងៃធម្មតាក្លាយជាថ្ងៃពិសេស។',
+        'បេះដូងខ្ញុំចេះតែស្គាល់ផ្លូវទៅរកអ្នក ទោះវេលាណាក៏ដោយ។',
+        'ខ្ញុំមិនត្រូវការអ្វីច្រើនទេ គ្រាន់តែដៃអ្នកនៅជិតខ្ញុំគ្រប់ពេល។',
+        'អ្នកគឺជាកំណាព្យដែលខ្ញុំចង់អានរាល់ថ្ងៃ មិនចេះធុញទ្រាន់។',
+        'ក្នុងចំណោមមនុស្សរាប់លាននាក់ បេះដូងខ្ញុំរកឃើញតែអ្នក។'
+      ]
+    };
+
+    // ===== DOM Elements =====
+    const DOM = {
+      // Timer elements
+      timerYears: document.getElementById('timerYears'),
+      timerMonths: document.getElementById('timerMonths'),
+      timerDays: document.getElementById('timerDays'),
+      timerHours: document.getElementById('timerHours'),
+      timerMinutes: document.getElementById('timerMinutes'),
+      timerSeconds: document.getElementById('timerSeconds'),
+      
+      // Card & Overlays
+      mainCard: document.getElementById('mainCard'),
+      exitOverlay: document.getElementById('exitOverlay'),
+      letterOverlay: document.getElementById('letterOverlay'),
+      
+      // Buttons
+      exitBtn: document.getElementById('exitBtn'),
+      btnBack: document.getElementById('btnBack'),
+      letterTrigger: document.getElementById('letterTrigger'),
+      letterClose: document.getElementById('letterClose'),
+      musicToggle: document.getElementById('musicToggle'),
+      whisperTrigger: document.getElementById('whisperTrigger'),
+      
+      // Other
+      whisperNote: document.getElementById('whisperNote'),
+      whisperText: document.getElementById('whisperText'),
+      bgMusic: document.getElementById('bgMusic'),
+      particles: document.getElementById('particles')
+    };
+
+    // ===== State =====
+    let state = {
+      isMusicPlaying: false,
+      whisperIndex: 0,
+      timerInterval: null
+    };
+
+    // ===== Timer Functions =====
+    function calculateTimeDifference(startDate) {
+      const now = new Date();
+      let diff = Math.max(0, now - startDate);
+      
+      const years = Math.floor(diff / (365.25 * 24 * 60 * 60 * 1000));
+      diff -= years * 365.25 * 24 * 60 * 60 * 1000;
+      
+      const months = Math.floor(diff / (30.44 * 24 * 60 * 60 * 1000));
+      diff -= months * 30.44 * 24 * 60 * 60 * 1000;
+      
+      const days = Math.floor(diff / (24 * 60 * 60 * 1000));
+      diff -= days * 24 * 60 * 60 * 1000;
+      
+      const hours = Math.floor(diff / (60 * 60 * 1000));
+      diff -= hours * 60 * 60 * 1000;
+      
+      const minutes = Math.floor(diff / (60 * 1000));
+      diff -= minutes * 60 * 1000;
+      
+      const seconds = Math.floor(diff / 1000);
+      
+      return { years, months, days, hours, minutes, seconds };
+    }
+
+    function updateTimer() {
+      const time = calculateTimeDifference(CONFIG.startDate);
+      
+      DOM.timerYears.textContent = String(time.years).padStart(2, '0');
+      DOM.timerMonths.textContent = String(time.months).padStart(2, '0');
+      DOM.timerDays.textContent = String(time.days).padStart(2, '0');
+      DOM.timerHours.textContent = String(time.hours).padStart(2, '0');
+      DOM.timerMinutes.textContent = String(time.minutes).padStart(2, '0');
+      DOM.timerSeconds.textContent = String(time.seconds).padStart(2, '0');
+    }
+
+    function startTimer() {
+      updateTimer();
+      state.timerInterval = setInterval(updateTimer, 1000);
+    }
+
+    // ===== Particle Effects =====
+    function createParticles() {
+      if (!DOM.particles) return;
+      
+      DOM.particles.innerHTML = '';
+      
+      for (let i = 0; i < CONFIG.particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.classList.add('particle');
+        
+        // Random position
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.top = Math.random() * 100 + '%';
+        
+        // Random animation delay
+        particle.style.animationDelay = Math.random() * 4 + 's';
+        particle.style.animationDuration = (Math.random() * 3 + 3) + 's';
+        
+        // Random size
+        const size = Math.random() * 4 + 2;
+        particle.style.width = size + 'px';
+        particle.style.height = size + 'px';
+        
+        // Random opacity
+        particle.style.opacity = Math.random() * 0.3 + 0.1;
+        
+        DOM.particles.appendChild(particle);
+      }
+    }
+
+    // ===== Overlay Functions =====
+    function showExitOverlay() {
+      DOM.mainCard.classList.add('fade-out');
+      setTimeout(() => {
+        DOM.exitOverlay.classList.add('show');
+        DOM.btnBack.focus();
+      }, 450);
+    }
+
+    function hideExitOverlay() {
+      DOM.exitOverlay.classList.remove('show');
+      DOM.mainCard.classList.remove('fade-out');
+      DOM.exitBtn.focus();
+    }
+
+    function showLetterOverlay() {
+      DOM.letterOverlay.classList.add('show');
+      DOM.letterClose.focus();
+      // Prevent body scroll when letter is open
+      document.body.style.overflow = 'hidden';
+    }
+
+    function hideLetterOverlay() {
+      DOM.letterOverlay.classList.remove('show');
+      document.body.style.overflow = '';
+      DOM.letterTrigger.focus();
+    }
+
+    // ===== Whisper Functions =====
+    function toggleWhisper() {
+      const isShown = DOM.whisperNote.classList.contains('show');
+      
+      if (isShown) {
+        DOM.whisperNote.classList.remove('show');
+        return;
+      }
+      
+      DOM.whisperText.textContent = CONFIG.whisperMessages[state.whisperIndex % CONFIG.whisperMessages.length];
+      state.whisperIndex++;
+      DOM.whisperNote.classList.add('show');
+    }
+
+    // ===== Music Functions =====
+    function toggleMusic() {
+      if (state.isMusicPlaying) {
+        DOM.bgMusic.pause();
+        DOM.musicToggle.classList.remove('playing');
+        DOM.musicToggle.setAttribute('aria-pressed', 'false');
+        DOM.musicToggle.setAttribute('aria-label', 'បើកសម្លេងតន្ត្រី');
+        state.isMusicPlaying = false;
+      } else {
+        DOM.bgMusic.play().catch((err) => {
+          console.warn('មិនអាចចាក់សម្លេងបានទេ សូមពិនិត្យតំណ MP3៖', err);
+        });
+        DOM.musicToggle.classList.add('playing');
+        DOM.musicToggle.setAttribute('aria-pressed', 'true');
+        DOM.musicToggle.setAttribute('aria-label', 'បិទសម្លេងតន្ត្រី');
+        state.isMusicPlaying = true;
+      }
+    }
+
+    // ===== Keyboard Shortcuts =====
+    function handleKeyboard(e) {
+      // Escape key
+      if (e.key === 'Escape') {
+        if (DOM.letterOverlay.classList.contains('show')) {
+          hideLetterOverlay();
+          e.preventDefault();
+        } else if (DOM.exitOverlay.classList.contains('show')) {
+          hideExitOverlay();
+          e.preventDefault();
+        } else {
+          showExitOverlay();
+          e.preventDefault();
+        }
+      }
+      
+      // Enter key on exit overlay
+      if (e.key === 'Enter' && DOM.exitOverlay.classList.contains('show')) {
+        hideExitOverlay();
+        e.preventDefault();
+      }
+      
+      // M key for music toggle
+      if (e.key === 'm' || e.key === 'M') {
+        if (!DOM.letterOverlay.classList.contains('show') && 
+            !DOM.exitOverlay.classList.contains('show') &&
+            document.activeElement === document.body) {
+          toggleMusic();
+          e.preventDefault();
+        }
+      }
+      
+      // L key for letter
+      if (e.key === 'l' || e.key === 'L') {
+        if (!DOM.letterOverlay.classList.contains('show') && 
+            !DOM.exitOverlay.classList.contains('show') &&
+            document.activeElement === document.body) {
+          showLetterOverlay();
+          e.preventDefault();
+        }
+      }
+    }
+
+    // ===== Event Listeners =====
+    function setupEventListeners() {
+      // Exit button
+      DOM.exitBtn.addEventListener('click', showExitOverlay);
+      
+      // Back button
+      DOM.btnBack.addEventListener('click', hideExitOverlay);
+      
+      // Exit overlay click outside
+      DOM.exitOverlay.addEventListener('click', function(e) {
+        if (e.target === DOM.exitOverlay) {
+          hideExitOverlay();
+        }
+      });
+      
+      // Letter open button
+      DOM.letterTrigger.addEventListener('click', showLetterOverlay);
+      
+      // Letter close button
+      DOM.letterClose.addEventListener('click', hideLetterOverlay);
+      
+      // Letter overlay click outside
+      DOM.letterOverlay.addEventListener('click', function(e) {
+        if (e.target === DOM.letterOverlay) {
+          hideLetterOverlay();
+        }
+      });
+      
+      // Music toggle
+      DOM.musicToggle.addEventListener('click', toggleMusic);
+      
+      // Whisper trigger
+      DOM.whisperTrigger.addEventListener('click', toggleWhisper);
+      
+      // Keyboard shortcuts
+      document.addEventListener('keydown', handleKeyboard);
+      
+      // Music ended event (fallback)
+      DOM.bgMusic.addEventListener('ended', function() {
+        if (state.isMusicPlaying) {
+          DOM.bgMusic.play().catch(() => {});
+        }
+      });
+      
+      // Handle page visibility change
+      document.addEventListener('visibilitychange', function() {
+        if (document.hidden && state.isMusicPlaying) {
+          DOM.bgMusic.pause();
+        } else if (!document.hidden && state.isMusicPlaying) {
+          DOM.bgMusic.play().catch(() => {});
+        }
+      });
+    }
+
+    // ===== Initialize =====
+    function init() {
+      // Start timer
+      startTimer();
+      
+      // Create particles
+      createParticles();
+      
+      // Setup event listeners
+      setupEventListeners();
+      
+      // Log initialization
+      console.log('💕 ទំព័រស្រលាញ់បានចាប់ផ្តើមដំណើរការ - 17.06.2026');
+      console.log('⌨️ ចុច M ដើម្បីបើកតន្ត្រី | L ដើម្បីបើកសំបុត្រ | ESC ដើម្បីចាកចេញ');
+    }
+
+    // ===== Start when DOM is ready =====
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+
+    // ===== Cleanup on page unload =====
+    window.addEventListener('beforeunload', function() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+      }
+      if (state.isMusicPlaying) {
+        DOM.bgMusic.pause();
+      }
+    });
+  </script>
+</body>
+</html>
